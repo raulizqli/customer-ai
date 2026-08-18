@@ -1,0 +1,23 @@
+# Open decisions (before or during first implementation)
+
+These items should be confirmed before the corresponding vertical slice. Defaults below are recommendations, not silent assumptions if you prefer otherwise.
+
+| ID  | Topic                              | Recommendation                                                                                                                                                                                  | Needed by         |
+| --- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| D1  | Auth library                       | **Better Auth** (or Lucia) with httpOnly session cookies for `apps/web`, session/Bearer for `apps/api`. OAuth providers registered but unused. Avoid Passport-only JWT in localStorage.         | MVP-01            |
+| D2  | Hosting of Postgres                | Local Docker with `pgvector/pgvector:pg16` image. Production: Supabase or Cloud SQL with pgvector. Use `DATABASE_URL` + `DIRECT_URL` like Commerce.                                             | Scaffold          |
+| D3  | Redis                              | Local Docker Redis 7. Production: managed Redis. BullMQ for jobs.                                                                                                                               | Scaffold / MVP-03 |
+| D4  | LLM keys                           | Platform keys in API env for MVP (`OPENAI_API_KEY`, `GEMINI_API_KEY`). Schema ready for per-tenant BYOK later (Toqua already has this pattern).                                                 | MVP-02            |
+| D5  | Embedding model                    | One embedding provider/model per tenant KB; default `text-embedding-3-small` or Gemini embedding equivalent. Store `dimensions` on the KB. Do not mix dimensions in one table without a column. | MVP-03            |
+| D6  | WhatsApp access model              | Single Meta app (Left Side) + per-tenant WABA / phone number id stored on `ChannelAccount`. Not one Meta app per customer in MVP.                                                               | MVP-05            |
+| D7  | WhatsApp BSP vs Cloud API          | Cloud API direct. Revisit BSP (360dialog, Twilio) only if onboarding friction is high.                                                                                                          | MVP-05            |
+| D8  | Depend on `platform-core`          | **Copy shapes** into `@customer-ai/types` until Core is published. Do not `file:` link the overlay folder in this git repo (it is not a package remote).                                        | Scaffold          |
+| D9  | Package manager                    | **pnpm 10 + Turbo** (Commerce). Node 20.                                                                                                                                                        | Scaffold          |
+| D10 | Test runner                        | **Vitest** for unit/integration. Playwright when Inbox exists.                                                                                                                                  | Scaffold          |
+| D11 | Session vs JWT                     | Session in Redis or DB-backed Better Auth. Short-lived access token only if mobile appears.                                                                                                     | MVP-01            |
+| D12 | Encryption key for channel secrets | `CHANNEL_SECRETS_KEY` (32-byte) AES-GCM. Rotate later via key id column.                                                                                                                        | MVP-05            |
+| D13 | Default locale                     | `es` for system prompts and UI; agent `language` is per-agent config.                                                                                                                           | MVP-02            |
+| D14 | First production region            | Same as KalePale/Toqua if widget+appointments matter (`us-central1` / Firebase). Not blocking local MVP.                                                                                        | Deploy            |
+| D15 | Billing                            | Out of MVP. Track `TokenUsage` so plans (Free/Starter/Professional/Enterprise) can attach later.                                                                                                | MVP-08            |
+
+If any recommendation is wrong for the business, change it in this file **before** the slice that depends on it.

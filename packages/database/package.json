@@ -1,0 +1,33 @@
+{
+  "name": "@customer-ai/database",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "migrate": "prisma migrate dev",
+    "push": "prisma db push",
+    "studio": "prisma studio",
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "prisma generate && tsc -p tsconfig.json --noEmit",
+    "test": "echo \"No tests for @customer-ai/database\""
+  },
+  "dependencies": {
+    "@prisma/client": "^6.9.0"
+  },
+  "devDependencies": {
+    "@customer-ai/config": "workspace:*",
+    "@types/node": "^22.15.29",
+    "eslint": "^9.28.0",
+    "prisma": "^6.9.0",
+    "typescript": "^5.8.3"
+  }
+}

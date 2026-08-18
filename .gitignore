@@ -1,0 +1,38 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Builds
+dist
+build
+.next
+out
+.turbo
+*.tsbuildinfo
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDE / OS
+.DS_Store
+.idea
+.vscode/*
+!.vscode/settings.json
+*.swp
+*.swo
+
+# Logs / coverage
+logs
+*.log
+coverage
+.nyc_output
+
+# Prisma
+packages/database/src/generated
+
+# Test
+playwright-report
+test-results
